@@ -31,7 +31,7 @@ test("GamePad loads and renders the React application", async ({ page }) => {
     expect(errors).toEqual([]);
 });
 
-test("production API returns a catalogue", async ({ request }) => {
+test("@production API returns a catalogue", async ({ request }) => {
     const response = await request.get(
         "https://gamepad-backend-dmdy.onrender.com/games?search=zelda&ordering=rating",
         { timeout: 120000 }
@@ -45,7 +45,7 @@ test("production API returns a catalogue", async ({ request }) => {
     expect(data.results.length).toBeGreaterThan(0);
 });
 
-test("production API returns a game detail", async ({ request }) => {
+test("@production API returns a game detail", async ({ request }) => {
     const response = await request.get(
         "https://gamepad-backend-dmdy.onrender.com/gamedetails/3498",
         { timeout: 120000 }

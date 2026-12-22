@@ -68,3 +68,9 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `yarn build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Production and quality
+
+Live application: https://rawg-by-vincent.netlify.app/
+
+React/Vite frontend, Express API on Render, MongoDB Atlas and RAWG. Run `npm ci`, `npm test`, `npm run build`, and `npm run test:e2e`. Production API smoke tests can be run separately with `npm run test:e2e:production` after building. Set `VITE_API_URL` to override the backend URL.

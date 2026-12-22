@@ -27,7 +27,7 @@ const Signup = ({ handleToken }) => {
           password: password,
         }
       );
-      console.log(response.data);
+
 
       if (response.data.token) {
         handleToken(response.data.token);
@@ -35,8 +35,8 @@ const Signup = ({ handleToken }) => {
         navigate("/");
       }
     } catch (error) {
-      console.log(error.response.data);
-      console.log(error.response.status);
+      console.log(error.response?.data);
+      console.log(error.response?.status);
 
       if (error.response?.status === 400) {
         setErrorMessage2("This email already exist !");
@@ -105,7 +105,7 @@ const Signup = ({ handleToken }) => {
                       <div className="input">
                         <input
                           className="input__field"
-                          type="text"
+                          type="password"
                           name="password"
                           placeholder="Create a password"
                           value={password}

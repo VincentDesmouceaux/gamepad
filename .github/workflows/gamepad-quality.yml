@@ -63,7 +63,7 @@ jobs:
         run: npx playwright install --with-deps chromium webkit
 
       - name: Browser tests
-        run: npm run test:e2e
+        run: npm run test:e2e -- --grep-invert @production
 
       - name: Upload Playwright report
         if: always()
