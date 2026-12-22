@@ -1,3 +1,4 @@
+import { API_URL } from "../config/api";
 import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -19,14 +20,14 @@ const Signup = ({ handleToken }) => {
       setErrorMessage("");
 
       const response = await axios.post(
-        "https://site--gamepad-backend--c7br8w6v87r6.code.run/user/signup",
+        `${API_URL}/user/signup`,
         {
           email: email,
           username: username,
           password: password,
         }
       );
-      console.log(response.data);
+
 
       if (response.data.token) {
         handleToken(response.data.token);
@@ -34,10 +35,10 @@ const Signup = ({ handleToken }) => {
         navigate("/");
       }
     } catch (error) {
-      console.log(error.response.data);
-      console.log(error.response.status);
+      setErrorMessage(error.response?.status === 429 ? "Too many attempts. Try later." : "Unable to authenticate. Check your details.");
 
-      if (error.response?.status === 400) {
+
+      if (error.response?.status === 409) {
         setErrorMessage2("This email already exist !");
       }
 
@@ -49,7 +50,7 @@ const Signup = ({ handleToken }) => {
         setErrorMessage2("Don't forget to add your email.");
       }
 
-      if (error.response?.data.message === "Missing parameters") {
+      if (error.response?.data?.message === "Missing parameters") {
         setErrorMessage("Veuillez remplir tous les champs");
       }
     }
@@ -104,7 +105,7 @@ const Signup = ({ handleToken }) => {
                       <div className="input">
                         <input
                           className="input__field"
-                          type="text"
+                          type="password"
                           name="password"
                           placeholder="Create a password"
                           value={password}
