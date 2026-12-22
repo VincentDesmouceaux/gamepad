@@ -19,6 +19,12 @@ function App() {
       setToken(token);
       Cookies.set("token", token, { expires: 7, secure: window.location.protocol === "https:", sameSite: "strict" });
     } else {
+      const previousToken = Cookies.get("token");
+      if (previousToken) {
+        fetch(`${import.meta.env.VITE_API_URL || "https://gamepad-backend-dmdy.onrender.com"}/user/logout`, {
+          method: "POST", headers: { Authorization: `Bearer ${previousToken}` }
+        }).catch(() => {});
+      }
       setToken(null);
       Cookies.remove("token");
     }
