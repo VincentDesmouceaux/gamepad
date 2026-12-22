@@ -5,10 +5,11 @@ import { useState, useEffect } from "react";
 
 import axios from "axios";
 
-const Gamedetails = () => {
+const Gamedetails = ({ token }) => {
   const { id } = useParams();
   const location = useLocation();
   // console.log(location.state.screenshots);
+  const [notice, setNotice] = useState("");
   const [data, setData] = useState();
   const [isLoading, setIsLoading] = useState(true);
 
@@ -21,12 +22,14 @@ const Gamedetails = () => {
         setData(response.data);
         setIsLoading(false);
       } catch (error) {
-        console.log(error);
+        setNotice("Unable to load game.");
+        setIsLoading(false);
       }
     };
     fetchData();
   }, [id]);
 
+  if (!isLoading && !data) return <p>{notice}</p>;
   return isLoading ? (
     <p>Loading...</p>
   ) : (
@@ -55,15 +58,18 @@ const Gamedetails = () => {
                     </div>
                   </div>
                   <div className="game-buttons-new game__buttons">
-                    <button className="button-button_fill-button_medium-color">
+                    <button className="button-button_fill-button_medium-color" onClick={async () => {
+                      if (!token) { setNotice("Please log in first."); return; }
+                      try { await axios.put(`${API_URL}/mygames/${id}`, {}, {headers:{Authorization:`Bearer ${token}`}}); setNotice("Added to favorites."); } catch { setNotice("Unable to save. Please log in again if needed."); }
+                    }}>
                       Add to my game
-                    </button>
+                    </button><p role="status">{notice}</p>
                   </div>
                   <div className="rating-chart ">
                     <div className="rating-chart__chart rating-chart__chart_rating">
                       <div className="rating__icon rating__icon_exceptional"></div>
                       <div className="rating__text">
-                        {data.ratings[0].title}
+                        {data.ratings?.[0]?.title || "Not rated"}
                       </div>
                     </div>
                   </div>
@@ -75,7 +81,7 @@ const Gamedetails = () => {
                     <div className="game__about-text">
                       <div className="styleoverflow">
                         <div>
-                          <span>{data.description}</span>
+                          <span>{data.description_raw || data.description}</span>
                         </div>
                       </div>
                     </div>
@@ -96,7 +102,7 @@ const Gamedetails = () => {
                       </div>
                     </div>
                     <div className="game__screenshots-list">
-                      {location.state.screenshots.map((image, index) => {
+                      {(location.state?.screenshots || []).map((image, index) => {
                         return (
                           <div className="game__screenshots-item" key={index}>
                             <img
@@ -129,7 +135,7 @@ const Gamedetails = () => {
                 <div className="game__suggestions-games">
                   <div className="load-more">
                     <div className="discover-columns__column">
-                      {data.stores.map((elem, indexes) => {
+                      {(data.stores || []).map((elem, indexes) => {
                         return (
                           <img
                             className="videohelp"

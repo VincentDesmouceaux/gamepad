@@ -35,10 +35,10 @@ const Signup = ({ handleToken }) => {
         navigate("/");
       }
     } catch (error) {
-      console.log(error.response?.data);
-      console.log(error.response?.status);
+      setErrorMessage(error.response?.status === 429 ? "Too many attempts. Try later." : "Unable to authenticate. Check your details.");
 
-      if (error.response?.status === 400) {
+
+      if (error.response?.status === 409) {
         setErrorMessage2("This email already exist !");
       }
 
@@ -50,7 +50,7 @@ const Signup = ({ handleToken }) => {
         setErrorMessage2("Don't forget to add your email.");
       }
 
-      if (error.response?.data.message === "Missing parameters") {
+      if (error.response?.data?.message === "Missing parameters") {
         setErrorMessage("Veuillez remplir tous les champs");
       }
     }

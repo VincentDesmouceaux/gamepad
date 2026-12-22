@@ -38,8 +38,8 @@ const Login = ({ handleToken }) => {
                         navigate("/");
                       }
                     } catch (error) {
-                      console.log(error.message);
-                      console.log(error.response?.data);
+      setErrorMessage(error.response?.status === 429 ? "Too many attempts. Try later." : "Unable to authenticate. Check your details.");
+
 
                       if (error.response?.status === 402) {
                         setErrorMessage("This field is required.");
@@ -49,7 +49,7 @@ const Login = ({ handleToken }) => {
                         setErrorMessage2("Don't forget to add your email.");
                       }
 
-                      if (error.response?.status === 405) {
+                      if ([401, 405].includes(error.response?.status)) {
                         setErrorMessage("Wrong email and/or password !");
                       }
                     }

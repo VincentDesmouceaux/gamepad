@@ -17,7 +17,7 @@ function App() {
   const handleToken = (token) => {
     if (token) {
       setToken(token);
-      Cookies.set("token", token, { expires: 7 });
+      Cookies.set("token", token, { expires: 7, secure: window.location.protocol === "https:", sameSite: "strict" });
     } else {
       setToken(null);
       Cookies.remove("token");
@@ -36,8 +36,8 @@ function App() {
         <Route path="/" element={<Home search={search} />} />
         <Route path="/login" element={<Login handleToken={handleToken} />} />
         <Route path="/signup" element={<SignUp handleToken={handleToken} />} />
-        <Route path="/gamedetails/:id" element={<Gamedetails />} />
-        <Route path="/mygames" element={<Mygames />} />
+        <Route path="/gamedetails/:id" element={<Gamedetails token={token} />} />
+        <Route path="/mygames" element={<Mygames token={token} />} />
       </Routes>
     </Router>
   );
