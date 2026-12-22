@@ -1,3 +1,4 @@
+import { API_URL } from "../config/api";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
@@ -23,7 +24,7 @@ const Login = ({ handleToken }) => {
                     event.preventDefault();
                     try {
                       const response = await axios.post(
-                        "https://site--gamepad-backend--c7br8w6v87r6.code.run/user/login",
+                        `${API_URL}/user/login`,
                         {
                           email,
                           password,
