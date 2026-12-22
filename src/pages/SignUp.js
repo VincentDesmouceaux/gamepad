@@ -1,3 +1,4 @@
+import { API_URL } from "../config/api";
 import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -19,7 +20,7 @@ const Signup = ({ handleToken }) => {
       setErrorMessage("");
 
       const response = await axios.post(
-        "https://site--gamepad-backend--c7br8w6v87r6.code.run/user/signup",
+        `${API_URL}/user/signup`,
         {
           email: email,
           username: username,

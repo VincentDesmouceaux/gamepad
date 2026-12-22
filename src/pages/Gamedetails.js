@@ -1,3 +1,4 @@
+import { API_URL } from "../config/api";
 import { useParams, useLocation } from "react-router-dom";
 
 import { useState, useEffect } from "react";
@@ -15,7 +16,7 @@ const Gamedetails = () => {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `https://site--gamepad-backend--c7br8w6v87r6.code.run/gamedetails/${id}`
+          `${API_URL}/gamedetails/${id}`
         );
         setData(response.data);
         setIsLoading(false);
