@@ -26,3 +26,6 @@ yarn-error.log*
 /dist/
 .env.local
 .env.*.local
+/playwright-report/
+/test-results/
+/coverage/
