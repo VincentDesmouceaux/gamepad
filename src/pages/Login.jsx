@@ -30,7 +30,7 @@ const Login = ({ handleToken }) => {
                           password,
                         }
                       );
-                      console.log(response.data);
+
 
                       if (response.data.token) {
                         handleToken(response.data.token);
@@ -39,7 +39,7 @@ const Login = ({ handleToken }) => {
                       }
                     } catch (error) {
                       console.log(error.message);
-                      console.log(error.response.data);
+                      console.log(error.response?.data);
 
                       if (error.response?.status === 402) {
                         setErrorMessage("This field is required.");
